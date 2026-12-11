@@ -1,0 +1,91 @@
+/* GIS Join Studio palette; component dimensions stay in theme.css. */
+:root:not([data-theme="dark"]) {
+  --heritage-primary: #132629;
+  --heritage-secondary: #78908d;
+  --heritage-neutral: #f7f9f8;
+  --heritage-surface: #fff;
+  --heritage-border: #dfe6e3;
+  --teal-accent: #0f9382;
+  --teal-light: #e2edea;
+  --window-chrome: #fff;
+  --window-border: #dfe6e3;
+  --window-ink: #132629;
+  --window-accent: #0f9382;
+  --window-hover: #edf6f3;
+  --theme-field: #fff;
+  --theme-field-border: #d2dedb;
+  --theme-text: #143b3d;
+  --theme-card: #f7f9fb;
+  --theme-muted: #78908d;
+  --theme-danger: #b0392c;
+  --gis-segment: #e2edea;
+  --gis-selected: #fff;
+}
+:root[data-theme="dark"] { --gis-segment: #293c3b; --gis-selected: #3a5250; }
+:root .app-shell .app-header { background: var(--heritage-surface); border-color: var(--window-border); }
+:root .app-shell .app-header :is(.brand,.brand-name,.mobile-menu) { color: var(--window-ink); }
+:root .app-shell :is(.sidebar,.sidebar-scroll,.sidebar .sidebar-section,.sidebar .import-panel,.sidebar .tabs) { background: var(--heritage-surface); color: var(--window-ink); border-color: var(--window-border); }
+:root .app-shell .sidebar .tabs button { color: var(--theme-muted); background: transparent; }
+:root .app-shell .sidebar .tabs button.active { color: var(--theme-text); }
+:root .app-shell .sidebar .tabs button::after { background: var(--window-accent); }
+:root .app-shell .sidebar .tabs button:hover:not(.active) { background: var(--window-hover); }
+:root .app-shell .sidebar .intro-section h1 { color: var(--theme-text); }
+:root .app-shell .sidebar .intro-section p { color: var(--theme-muted); }
+:root .app-shell .sidebar .section-kicker { color: var(--window-accent); }
+:root .app-shell .sidebar :is(.field-label,.mapping-label label,.setting-pair label,.import-upload-label,.range-setting > div,.cat-name,.check-row strong) { color: var(--theme-text); }
+:root .app-shell .sidebar :is(.field-help,.setting-pair label span,.import-help,.import-summary,.import-upload-label span:last-child,.check-row small) { color: var(--theme-muted); }
+:root .app-shell .sidebar :is(.field-control,.import-select-wrap select,.setting-number input,.setting-pair select,.cat-row input,.cat-row select) { background: var(--theme-field); color: var(--theme-text); border-color: var(--theme-field-border); box-shadow: none; }
+:root .app-shell .sidebar .analysis-tablist { background: var(--gis-segment); border-color: transparent; }
+:root .app-shell .sidebar .analysis-tab { background: transparent; color: var(--theme-muted); box-shadow: none; }
+:root .app-shell .sidebar .analysis-tab.active { background: var(--gis-selected); color: var(--theme-text); box-shadow: 0 1px 3px #102f3214; }
+:root .app-shell .sidebar .analysis-tab:hover:not(.active) { background: var(--window-hover); }
+:root .app-shell .sidebar :is(.cat-row,.marker-icon-control,.import-dropzone,.import-dropzone.is-empty) { background: var(--theme-card); border-color: var(--theme-field-border); }
+:root .app-shell .sidebar .import-dropzone > svg { color: var(--window-accent); }
+:root .app-shell .sidebar .import-dropzone strong { color: var(--theme-text); }
+:root .app-shell .sidebar .import-dropzone .import-format-note { color: var(--theme-muted); }
+:root .app-shell .sidebar .import-dropzone:hover, :root .app-shell .sidebar .import-card.dragging .import-dropzone { background: var(--window-hover); border-color: var(--window-accent); }
+:root .app-shell .sidebar :is(.import-file-actions button,.import-sample) { background: var(--theme-card); border-color: var(--theme-field-border); color: var(--window-accent); box-shadow: none; }
+:root .app-shell .sidebar .action-button { background: var(--theme-text); border-color: transparent; color: #fff; }
+:root .app-shell .sidebar .action-button.action-green { background: var(--window-accent); }
+:root .app-shell .sidebar .action-button.action-red { background: transparent; border: 1px solid #e6c6c1; color: var(--theme-danger); }
+:root .app-shell .sidebar .action-button:hover:not(:disabled) { filter: brightness(.95); }
+:root .app-shell .sidebar .action-button:disabled { background: var(--gis-segment); border-color: transparent; color: var(--theme-muted); opacity: 1; }
+:root .app-shell .sidebar .check-row input:checked { background: var(--window-accent); border-color: var(--window-accent); }
+:root .app-shell .sidebar .range-setting > div > span:last-child { color: var(--window-accent); font-weight: 700; }
+:root:not([data-theme="dark"]) .app-shell .sidebar .range-setting input[type="range"]::-webkit-slider-runnable-track { background: #dce5e2; }
+:root:not([data-theme="dark"]) .app-shell .sidebar .range-setting input[type="range"]::-moz-range-track { background: #dce5e2; }
+:root:not([data-theme="dark"]) .app-shell .sidebar .range-setting input[type="range"]::-webkit-slider-thumb { background: var(--window-accent); border: 2px solid #fff; box-shadow: 0 0 0 1px #0f938233; }
+:root:not([data-theme="dark"]) .app-shell .sidebar .range-setting input[type="range"]::-moz-range-thumb { background: var(--window-accent); border: 2px solid #fff; box-shadow: 0 0 0 1px #0f938233; }
+:root .app-shell .map-toolbar.map-toolbar-minimal { background: var(--heritage-surface); border-color: var(--window-border); }
+:root .app-shell .map-toolbar-minimal .map-search input { color: var(--theme-text); }
+:root .app-shell .map-toolbar-minimal .map-search input::placeholder,
+:root .app-shell .map-toolbar-minimal :is(.toolbar-search-icon,.status-filter select) { color: var(--theme-muted); }
+:root .app-shell .map-toolbar-minimal .toolbar-search-group .toolbar-divider { background: var(--window-border); }
+:root .app-shell :is(.data-preview-heading,.data-preview-pagination) { background: var(--heritage-surface); color: var(--theme-muted); border-color: var(--window-border); }
+:root .app-shell .data-preview-search { background: var(--theme-field); border-color: var(--theme-field-border); }
+:root .app-shell .data-preview-search input { color: var(--theme-text); }
+:root .app-shell .data-preview-scroll th { background: var(--gis-segment); color: var(--theme-text); border-color: var(--window-border); }
+:root .app-shell .data-preview-scroll td { color: var(--theme-text); border-color: var(--window-border); }
+:root .app-shell .data-preview-scroll tbody tr { background: var(--heritage-surface); }
+:root .app-shell .data-preview-scroll tbody tr:nth-child(even) { background: var(--theme-card); }
+:root .app-shell .data-preview-heading .data-preview-export { background: var(--heritage-surface); color: var(--window-accent); border-color: var(--theme-field-border); }
+:root :is(.earth-icon-dialog,.guidelines-dialog,.geometry-properties-dialog) { background: var(--heritage-surface); color: var(--theme-text); border-color: var(--window-border); }
+:root :is(.earth-icon-titlebar,.guidelines-header,.guidelines-footer) { background: var(--theme-card); color: var(--theme-text); border-color: var(--window-border); }
+:root :is(.earth-icon-primary,.earth-icon-dialog button.earth-icon-primary) { background: var(--window-accent); color: #fff; border-color: var(--window-accent); }
+
+/* Preserve the original action colors in the Export panel. */
+:root .app-shell .sidebar .export-panel .border-top > .section-kicker { color: #2b659d; }
+:root .app-shell .sidebar .export-panel .action-blue { background: linear-gradient(#4487c9, #2b65a0); border-color: #245c94; color: #fff; }
+:root .app-shell .sidebar .export-panel .action-green { background: linear-gradient(#2c9d60, #207a49); border-color: #1e7144; color: #fff; }
+:root .app-shell .sidebar .export-panel .action-red { background: linear-gradient(#db514a, #b93630); border: 0; color: #fff; }
+:root .app-shell .sidebar .export-panel .action-button:hover:not(:disabled) { filter: brightness(.94); }
+:root .app-shell .sidebar .export-panel .action-button:disabled { opacity: .65; cursor: not-allowed; }
+
+/* Compact map details follow the active surface and text palette. */
+:root .app-shell .map-information-panel { background: var(--heritage-surface); color: var(--window-ink); border-color: var(--window-border); }
+:root .app-shell .map-information-panel .map-information-header { background: var(--theme-card); border-color: var(--window-border); }
+:root .app-shell .map-information-panel .map-information-identity p,
+:root .app-shell .map-attribute dt { color: var(--theme-muted); }
+:root .app-shell .map-information-content h3 { color: var(--window-accent); }
+:root .app-shell .map-attribute-grid { background: transparent; border: 0; border-radius: 0; }
+:root .app-shell .map-attribute dd { color: var(--window-ink); }

@@ -1,0 +1,11 @@
+node_modules/
+.local-go-cache/
+dist/
+kml-creator
+kml-creator.exe
+public/main.wasm
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log

@@ -1,0 +1,30 @@
+{
+  "name": "cell-parameter-kmz-creator",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:react": "vite build",
+    "build": "npm run build:react",
+    "build:go": "node -e \"const { spawnSync } = require('node:child_process'); const filename = process.platform === 'win32' ? 'kml-creator.exe' : 'kml-creator'; process.exit(spawnSync('go', ['build', '-o', filename, '.'], { stdio: 'inherit' }).status ?? 1)\"",
+    "build:all": "npm run build && npm run build:go",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "jszip": "^3.10.1",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.4.1",
+    "lucide-react": "^1.16.0",
+    "maplibre-gl": "^6.13.0",
+    "papaparse": "^5.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.2.0"
+  }
+}
