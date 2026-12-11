@@ -5,7 +5,8 @@ import * as XLSX from 'xlsx';
 import { readKmlDocuments, parseKmlPointsAsync, collectFieldNames } from '../../utils/gisImport';
 import { importVectorFiles } from '../../utils/vectorImport';
 import { GIS_FEATURE, retainGisPoints } from '../../utils/gisAppearance';
-import { ChevronDown, Upload, Table2 } from 'lucide-react';
+import { createSampleData, SAMPLE_COLUMNS } from '../../utils/sampleData';
+import { ChevronDown, Upload, Table2, Sparkles } from 'lucide-react';
 
 export const UploadTab = ({
   data,
@@ -175,6 +176,13 @@ export const UploadTab = ({
     e.target.value = '';
   };
 
+  const handleLoadSample = () => {
+    setWorkbook(null);
+    setSheetNames([]);
+    setShowPreview(false);
+    processData(createSampleData(), SAMPLE_COLUMNS, 'sample_100_points.csv');
+  };
+
   return (
     <div className="panel-enter file-input-panel">
       <div className="sidebar-section intro-section">
@@ -264,7 +272,11 @@ export const UploadTab = ({
           </div>
         </div>}
 
-        {data.length > 0 && (
+        {data.length === 0 ? (
+          <button type="button" className="import-sample" disabled={loading} onClick={handleLoadSample}>
+            <Sparkles size={14} aria-hidden="true" /> Load sample dataset (100 points)
+          </button>
+        ) : (
           <div className="import-summary">
             <span>Click the file above to replace it.</span>
             <button type="button" disabled={loading} onClick={onClearData}>Remove</button>
