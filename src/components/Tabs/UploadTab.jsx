@@ -6,7 +6,7 @@ import { readKmlDocuments, parseKmlPointsAsync, collectFieldNames } from '../../
 import { importVectorFiles } from '../../utils/vectorImport';
 import { GIS_FEATURE, retainGisPoints } from '../../utils/gisAppearance';
 import { createSampleData, SAMPLE_COLUMNS } from '../../utils/sampleData';
-import { ChevronDown, Upload, Table2, Sparkles } from 'lucide-react';
+import { ChevronDown, Upload, Table2, FileSpreadsheet } from 'lucide-react';
 
 export const UploadTab = ({
   data,
@@ -274,7 +274,7 @@ export const UploadTab = ({
 
         {data.length === 0 ? (
           <button type="button" className="import-sample" disabled={loading} onClick={handleLoadSample}>
-            <Sparkles size={14} aria-hidden="true" /> Load sample dataset (100 points)
+            <FileSpreadsheet size={16} aria-hidden="true" /> Load sample dataset (100 points)
           </button>
         ) : (
           <div className="import-summary">
