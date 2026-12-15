@@ -199,7 +199,6 @@ export const StyleTab = ({
           }}
         >
           {[
-            {id: 'siteMarkers', label: 'Point Markers', desc: 'Show point markers' },
             { id: 'siteLabels', label: 'Point Labels', desc: 'Always show point names beside markers' },
           ].map((opt) => (
             <label key={opt.id} className="check-row" style={{ marginTop: 0, padding: '2px 0' }}>
