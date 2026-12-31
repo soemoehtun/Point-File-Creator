@@ -180,7 +180,7 @@ export const StyleTab = ({
           <input
             id="style-marker-scale"
             type="range"
-            min="0.5"
+            min="0.1"
             max="2.5"
             step="0.1"
             value={globalIconScale}
@@ -200,6 +200,7 @@ export const StyleTab = ({
         >
           {[
             { id: 'siteLabels', label: 'Point Labels', desc: 'Always show point names beside markers' },
+            { id: 'legend', label: 'Map Legend', desc: 'Show point marker legend on the map' },
           ].map((opt) => (
             <label key={opt.id} className="check-row" style={{ marginTop: 0, padding: '2px 0' }}>
               <input

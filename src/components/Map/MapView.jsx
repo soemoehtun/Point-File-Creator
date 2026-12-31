@@ -11,6 +11,7 @@ import { X } from 'lucide-react';
 import { SpaceBackground } from './SpaceBackground';
 import { MapTools } from './MapTools';
 import { MapNavigation } from './MapNavigation';
+import { MapLegend } from './MapLegend';
 import { getMapMarkerStyles, siteMarkerKey, DEFAULT_SITE_ICON } from '../../utils/siteMarkers';
 import { getMappedPoints } from '../../utils/points';
 import { GIS_FEATURE, prepareOriginalRenderData, visibleOriginalFeatures } from '../../utils/gisAppearance';
@@ -38,9 +39,10 @@ const applyMapAppearance = (map, { iconScale, visibility, markerStyles }, iconsR
   const size = matchMarkerStyle(markerStyles, (style) => style.scale ?? 1, 1);
   const alpha = matchMarkerStyle(markerStyles, (style) => (style.type === 'none' ? 0 : (style.opacity ?? 100) / 100), 1);
   const type = matchMarkerStyle(markerStyles, (style) => style.type === 'ge_icon' && !iconsReady ? 'vector' : style.type || 'vector', 'vector');
-  map.setPaintProperty('ep-sites-circle', 'circle-radius', ['*', Math.max(4, 7 * (iconScale || 1)), size]);
+  map.setPaintProperty('ep-sites-circle', 'circle-radius', ['*', Math.max(1, 7 * (iconScale || 1)), size]);
   map.setPaintProperty('ep-sites-circle', 'circle-opacity', alpha);
   map.setPaintProperty('ep-sites-circle', 'circle-color', matchMarkerStyle(markerStyles, (style) => style.color || '#ffffff', '#ffffff'));
+  map.setPaintProperty('ep-sites-circle', 'circle-stroke-width', Math.min(1.5, Math.max(0.5, 2 * (iconScale || 1))));
   map.setPaintProperty('ep-sites-circle', 'circle-stroke-opacity', alpha);
   map.setFilter('ep-sites-circle', ['==', type, 'vector']);
   if (map.getLayer('ep-sites-icons')) {
@@ -70,7 +72,8 @@ export const MapView = ({
   siteCategoryIcons = {},
   defaultSiteColor = '#22c55e',
   siteColorMode = 'default',
-  visibility = { siteMarkers: true, siteLabels: true },
+  visibility = { siteMarkers: true, siteLabels: true, legend: false },
+  onHideLegend,
   focusedSite = null,
   drawTimestamp = 0,
   hasDrawn = false,
@@ -227,7 +230,7 @@ export const MapView = ({
         data: { type: 'FeatureCollection', features: [] },
       });
 
-      const baseRadius = Math.max(3, 5 * (iconScale || 1.0));
+      const baseRadius = Math.max(1, 7 * (iconScale || 1.0));
 
       map.addLayer({
         id: 'ep-sites-circle',
@@ -745,6 +748,19 @@ export const MapView = ({
       />
 
       {iconError && <div className="map-icon-error" role="status">{iconError}</div>}
+      <MapLegend
+        visible={Boolean(visibility?.legend)}
+        onClose={onHideLegend}
+        data={data}
+        mapping={mapping}
+        legends={legends}
+        siteIcon={siteIcon}
+        siteCategoryIcons={siteCategoryIcons}
+        defaultSiteColor={defaultSiteColor}
+        siteColorMode={siteColorMode}
+        hasDrawn={hasDrawn}
+        originalMode={originalMode}
+      />
       <MapNavigation map={mapReady ? mapInst.current : null} />
       <MapTools map={mapReady ? mapInst.current : null} mode={mapTool} onModeChange={setMapTool} savedMeasurements={savedMeasurements} measurementFocus={measurementFocus} onSave={onSaveMeasurement} />
       </div>

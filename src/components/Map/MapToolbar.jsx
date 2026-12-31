@@ -1,6 +1,76 @@
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
-import { Search, X } from 'lucide-react';
+import { ChevronDown, Search, X } from 'lucide-react';
 import { getMappedPoints } from '../../utils/points';
+
+const ToolbarFilterSelect = ({ ariaLabel, value, onChange, placeholder, options }) => {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
+    };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [open]);
+
+  const selectValue = (next) => {
+    onChange(next);
+    setOpen(false);
+  };
+
+  return (
+    <div className="toolbar-filter-select" ref={wrapRef}>
+      <button
+        type="button"
+        className={`toolbar-filter-trigger${open ? ' is-open' : ''}${value ? ' has-value' : ''}`}
+        aria-label={ariaLabel}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+      >
+        <span className="toolbar-filter-label" title={value || placeholder}>
+          {value || placeholder}
+        </span>
+        <ChevronDown size={13} className="toolbar-filter-chevron" aria-hidden="true" />
+      </button>
+
+      {open && (
+        <div className="toolbar-filter-menu custom-scroll" role="listbox" aria-label={ariaLabel}>
+          <button
+            type="button"
+            role="option"
+            aria-selected={value === ''}
+            className={`toolbar-filter-option${value === '' ? ' is-selected' : ''}`}
+            onClick={() => selectValue('')}
+          >
+            {placeholder}
+          </button>
+          {options.map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              role="option"
+              aria-selected={value === opt}
+              className={`toolbar-filter-option${value === opt ? ' is-selected' : ''}`}
+              onClick={() => selectValue(opt)}
+            >
+              {opt}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const MapToolbar = ({
   searchTerm,
@@ -131,35 +201,25 @@ export const MapToolbar = ({
 
       {/* Column Filter Selector */}
       <div className="status-filter">
-        <select
-          aria-label="Filter column"
+        <ToolbarFilterSelect
+          ariaLabel="Filter column"
           value={filterColumn}
-          onChange={(e) => {
-            setFilterColumn(e.target.value);
+          placeholder="All columns"
+          options={headers}
+          onChange={(next) => {
+            setFilterColumn(next);
             setFilterValue('');
           }}
-        >
-          <option value="">All columns</option>
-          {headers.map((h) => (
-            <option key={h} value={h}>
-              {h}
-            </option>
-          ))}
-        </select>
+        />
 
         {filterColumn && (
-          <select
-            aria-label="Filter value"
+          <ToolbarFilterSelect
+            ariaLabel="Filter value"
             value={filterValue}
-            onChange={(e) => setFilterValue(e.target.value)}
-          >
-            <option value="">Any value</option>
-            {uniqueFilterValues.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
+            placeholder="Any value"
+            options={uniqueFilterValues}
+            onChange={(next) => setFilterValue(next)}
+          />
         )}
       </div>
 

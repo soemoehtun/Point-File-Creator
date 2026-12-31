@@ -88,7 +88,7 @@ const IconDialog = ({ onClose, currentIcon, onSelect, onExport, isExportMode, fe
         }
       }}>
       <div className="earth-icon-settings" {...dragHandle}>
-        <div className="earth-icon-preview">{url && <MarkerIconPreview url={url} color={color} opacity={opacity} size={40} label="Selected icon" />}</div>
+        <div className="earth-icon-preview">{url && <MarkerIconPreview url={url} color={color} opacity={opacity} size={30} label="Selected icon" />}</div>
         <div className="earth-icon-options">
           {featureName !== undefined && <label className="earth-icon-name">Name: <input aria-label="Placemark name" value={nameValue} onChange={event => setNameValue(event.target.value)} /></label>}
           <div className="earth-icon-fields">
@@ -101,7 +101,7 @@ const IconDialog = ({ onClose, currentIcon, onSelect, onExport, isExportMode, fe
       </div>
       <div className="earth-icon-grid" aria-label="Google Earth icons">
         <button type="button" title="Circle (white outline)" aria-label="Circle (white outline)" aria-pressed={url === FLAT_CIRCLE_ICON_URL} onClick={() => selectIcon(FLAT_CIRCLE_ICON_URL)}>
-          <MarkerIconPreview url={FLAT_CIRCLE_ICON_URL} color={url === FLAT_CIRCLE_ICON_URL ? color : '#f59e0b'} size={32} />
+          <MarkerIconPreview url={FLAT_CIRCLE_ICON_URL} color={url === FLAT_CIRCLE_ICON_URL ? color : '#f59e0b'} size={22} />
         </button>
         {[...GE_ICON_METADATA, ...customIcons].map((icon) => <button type="button" key={icon.url} title={icon.name} aria-label={icon.name} aria-pressed={url === icon.url} onClick={() => selectIcon(icon.url)}>
           <img src={icon.url} alt="" loading="lazy" />

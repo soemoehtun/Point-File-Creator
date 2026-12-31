@@ -84,6 +84,7 @@ export const App = () => {
   const [visibility, setVisibility] = useState({
     siteMarkers: true,
     siteLabels: true,
+    legend: false,
   });
 
   // Point drawing state
@@ -435,6 +436,7 @@ export const App = () => {
               defaultSiteColor={defaultSiteColor}
               siteColorMode={siteColorMode}
               visibility={visibility}
+              onHideLegend={() => setVisibility((prev) => ({ ...prev, legend: false }))}
               focusedSite={focusedSite}
               drawTimestamp={drawTimestamp}
               hasDrawn={hasDrawn}
